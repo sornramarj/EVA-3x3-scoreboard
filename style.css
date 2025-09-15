@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700&family=Kanit:wght@400;700&display=swap');
+
+/* --- โครงสร้างหลัก --- */
+html {
+    font-size: 16px; /* กำหนดขนาดพื้นฐานสำหรับหน่วย rem */
+}
+body {
+    margin: 0;
+    font-family: 'Kanit', sans-serif;
+    background-color: #1a1a1a;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden; /* ป้องกันการ scroll */
+}
+
+/* --- Layout หลัก --- */
+.scoreboard-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow: hidden;
+    min-height: 0;
+}
+.controls-container {
+    flex-shrink: 0;
+    background-color: #1c2833;
+    padding: 1rem;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* --- ส่วนควบคุม (หน้า Index.html) --- */
+.control-group {
+    background-color: #2c3e50;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-basis: 320px;
+    flex-grow: 1;
+    max-width: 400px;
+}
+.control-group h3 {
+    margin-top: 0; padding-bottom: 0.5rem; margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+.button-row { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+button {
+    font-family: 'Kanit', sans-serif;
+    padding: 0.75rem 1rem;
+    border: none; border-radius: 5px; cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+    color: white; flex: 1; font-size: 0.9rem; font-weight: 700;
+}
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- ส่วนแสดงผลบน Scoreboard (หน้า Index.html) --- */
+.time-container { margin-bottom: 2vh; }
+.game-clock {
+    font-family: 'Roboto Mono', monospace; font-weight: 700;
+    text-align: center; background-color: #2c3e50;
+    border-radius: 10px; padding: 0.5rem 1rem; display: flex;
+    align-items: center; justify-content: center;
+    font-size: clamp(2rem, 5vw, 5rem);
+}
+.time-input {
+    font-family: inherit; font-size: inherit; background-color: transparent;
+    border: none; color: white; width: 2.5em; text-align: center;
+}
+.main-scoreboard { display: flex; justify-content: center; align-items: center; text-align: center; width: 100%;}
+.team { flex: 1; padding: 1rem; }
+.score {
+    font-family: 'Roboto Mono', monospace; font-weight: 700; line-height: 1;
+    font-size: clamp(4rem, 10vw, 10rem);
+}
+.fouls {
+    font-weight: 700; margin-top: 1rem; background-color: #34495e;
+    padding: 0.5rem 1rem; border-radius: 8px; display: inline-block;
+    font-size: clamp(1.2rem, 2.5vw, 2.5rem);
+}
+.team-header { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.team-name-input {
+    font-family: 'Kanit', sans-serif; font-weight: 700; text-transform: uppercase;
+    background: transparent; border: none; color: white; flex-grow: 1; min-width: 0;
+    font-size: clamp(1.2rem, 3vw, 3rem);
+    text-align: center;
+}
+.color-picker {
+    width: 2rem; height: 2rem; background: none; border: none; cursor: pointer; padding: 0;
+    border-radius: 50%;
+}
+.color-picker::-webkit-color-swatch { border-radius: 50%; border: 2px solid #fff; }
+.timeout-button { background-color: #2ecc71; }
+.timeout-button:hover:not(:disabled) { background-color: #27ae60; }
+.timeout-button:disabled { background-color: #7f8c8d; }
+
+/* --- สีปุ่มควบคุม --- */
+.team-a-controls h3 { border-bottom: 2px solid #3498db; }
+.team-b-controls h3 { border-bottom: 2px solid #e74c3c; }
+.game-controls h3 { border-bottom: 2px solid #95a5a6; }
+.team-a-controls button { background-color: #3498db; }
+.team-b-controls button { background-color: #e74c3c; }
+.game-controls button { background-color: #95a5a6; }
+.remove-one, .remove-foul { background-color: #5d6d7e !important; }
+#start-stop-timer { background-color: #2ecc71; }
+#start-stop-timer.running { background-color: #e74c3c; }
+
+
+/************************************************************/
+/* --- สไตล์สำหรับหน้า Display.html เท่านั้น (ฉบับล่าสุด) --- */
+/************************************************************/
+
+#display-body .scoreboard-container {
+    height: 100vh;
+    padding: 2vmin;
+    justify-content: center;
+    gap: 2vmin;
+}
+
+/* Layout หลัก (Score - Time - Score) */
+#display-body .main-scoreboard {
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    width: 100%;
+    gap: 2vmin;
+}
+
+/* การแบ่งพื้นที่ */
+#display-body .team {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+#display-body .time-container {
+    flex-shrink: 0;
+}
+
+/* [แก้ไข] ปรับขนาด Font-size ทั้งหมดให้ใหญ่ขึ้น */
+#display-body .team-name {
+    font-size: clamp(2rem, 6vmin, 7rem); 
+    font-weight: 700;
+    text-transform: uppercase;
+}
+#display-body .score {
+    font-size: clamp(10rem, 35vmin, 50rem); 
+}
+#display-body .game-clock {
+    font-size: clamp(4rem, 12vmin, 15rem);
+    transition: background-color 0.3s, color 0.3s;
+    background-color: #fff700;
+    color: black;
+    padding: 2vmin 3vmin;
+    border-radius: 15px;
+}
+#display-body .foul-count {
+    font-family: 'Roboto Mono', monospace;
+    font-size: clamp(4rem, 10vmin, 12rem);
+    font-weight: 700;
+    color: white;
+    background-color: #c0392b;
+    border-radius: 10px;
+    padding: 0.5rem 2rem;
+    margin-top: 1rem;
+    min-width: 60px;
+    display: inline-block;
+}
+
+/* สไตล์สถานะเวลาเดิน */
+#display-body .game-clock.timer-running {
+    background-color: #c0392b;
+    color: white;
+}
+
+/* สไตล์โลโก้ */
+.display-logo {
+    height: clamp(60px, 15vmin, 200px);
+    max-width: 90vw;
+    object-fit: contain;
+}
+
+/* สไตล์ฟาวล์ */
+.foul-display { margin-top: 1rem; text-align: center; }
+.foul-label { font-size: clamp(2rem, 5vmin, 4rem); font-weight: 700; color: white; }
+
+/* องค์ประกอบที่ไม่ใช้ในหน้า Display */
+#display-body .separator,
+#display-body .fouls { display: none; }
+
+/* ปุ่ม Fullscreen */
+#fullscreen-btn {
+    position: fixed; bottom: 20px; right: 20px; z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4); color: white;
+    width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0.2; transition: opacity 0.3s ease-in-out;
+}
+#display-body:hover #fullscreen-btn,
+#fullscreen-btn:hover {
+    opacity: 1;
+}
+
+/* --- สไตล์สำหรับปุ่มเปิดหน้า Display --- */
+#open-display-window {
+    background-color: #8e44ad; /* สีม่วง */
+    margin-top: 10px; /* เพิ่มระยะห่างจากปุ่มด้านบน */
+}
+#open-display-window:hover {
+    background-color: #7d3c98;
+}

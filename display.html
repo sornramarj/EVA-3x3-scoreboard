@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoreboard Display</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="display-body">
+
+    <div class="scoreboard-container">
+        
+        <img src="Logo.png" class="display-logo" alt="Event Logo">
+
+        <div class="main-scoreboard">
+            
+            <div class="team" id="teamA">
+                <div class="team-name" id="teamANameDisplay">TEAM A</div>
+                <div class="score" id="scoreA">0</div>
+                <div class="foul-display">
+                    <div class="foul-label">FOULS</div>
+                    <div class="foul-count" id="foulsA">0</div>
+                </div>
+            </div>
+
+            <div class="time-container">
+                <div class="game-clock" id="game-clock-container">
+                    <span id="game-timer-display">10:00</span>
+                </div>
+            </div>
+
+            <div class="team" id="teamB">
+                <div class="team-name" id="teamBNameDisplay">TEAM B</div>
+                <div class="score" id="scoreB">0</div>
+                <div class="foul-display">
+                    <div class="foul-label">FOULS</div>
+                    <div class="foul-count" id="foulsB">0</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <button id="fullscreen-btn" title="Toggle Fullscreen">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 2h-2v3h-3v2h5v-5zm-3-4V5h-3v2h3v3h2V5z"/>
+        </svg>
+    </button>
+    
+    <script src="display.js"></script>
+</body>
+</html>
